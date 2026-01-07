@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+  --color-adventure-orange: #FF4500;
+  --color-adventure-dark: #3E2753;
+  --color-adventure-bg: #FFF5E6;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-adventure-bg);
+    color: var(--color-adventure-dark);
+    @apply font-sans antialiased;
+  }
+
+  /* Flat Input Style */
+  .flat-input {
+    @apply bg-white border-2 border-orange-100 rounded-none px-4 py-3 text-sm focus:border-adventure-orange outline-none transition-all;
+  }
+
+  /* Flat Button Style */
+  .flat-button-primary {
+    background-color: var(--color-adventure-orange);
+    @apply text-white font-black uppercase tracking-widest px-8 py-4 transition-transform active:scale-95;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 10% 100%, 0 85%); /* Potongan miring di pojok kiri bawah sesuai gambar */
+  }
+
+  .flat-button-outline {
+    @apply border-2 border-adventure-dark text-adventure-dark font-black uppercase tracking-widest px-8 py-4 hover:bg-adventure-dark hover:text-white transition-all;
+  }
+}
